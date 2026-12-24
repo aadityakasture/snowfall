@@ -268,7 +268,8 @@ const CH=[[53,57,60,64],[52,55,59,62],[50,53,57,60],[55,59,62,65],[53,57,60,64],
 function tick(){if(!ac||!on||songAt>=0||filmOn||ac.state!=='running')return;if(nt<ac.currentTime)nt=ac.currentTime+.05;while(nt<ac.currentTime+.3){const b=sx>>3&7,k=sx&7,c=CH[b];tone(hz(c[[0,1,2,3,2,1,3,2][k]]),nt,.5,'triangle',.11,mg);if(k===0||k===5)tone(hz(c[0]-12),nt,.7,'triangle',.17,mg);const m=ML[sx&63];if(m)tone(hz(m),nt,.75,'square',.028,mg);sx++;nt+=k%2?.31:.37}}
 setInterval(tick,80);
 function blip(f){if(ac&&on&&ac.state==='running')tone(f,ac.currentTime,.12,'square',.05,mg)}
-function audio(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(!mg){mg=ac.createGain();mg.gain.value=.7;mg.connect(ac.destination)}ac.resume()}catch(e){}}
+function audio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} // iPhone: play even when the phone is on silent
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(!mg){mg=ac.createGain();mg.gain.value=.7;mg.connect(ac.destination)}ac.resume()}catch(e){}}
 $('snd').onclick=()=>{on=!on;if(!on)stopSong();$('snd').textContent=on?'Music':'Muted';if(on)audio()};
 document.addEventListener('visibilitychange',()=>{held=[];if(!ac)return;document.hidden?ac.suspend():ac.resume()});
 /* ---------- start ---------- */

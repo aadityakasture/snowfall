@@ -34,9 +34,11 @@ for(let x=3;x<=16;x++)if(x<pathX(94)||x>pathX(94)+1)road[95][x]=0;
 const FEN=outlined(16,14,c=>{R(c,0,4,16,2,'#8a5a3a');R(c,0,9,16,2,'#8a5a3a');R(c,2,1,3,13,'#a8744c');R(c,11,1,3,13,'#a8744c');R(c,2,0,3,2,'#f3f8ff');R(c,11,0,3,2,'#f3f8ff')});
 const gx=pathX(94);for(let x=2;x<=17;x++)if(x!==gx&&x!==gx+1){solid[94][x]=1;obj.push({im:FEN,x:x*T-1,y:94*T,b:95*T-2})}
 obj.push({im:outlined(72,96,bigTree),x:10*T-37-8+8,y:102*T-97,b:102*T,tree:1});block(9,100,2,2);
+// the present sitting in the branches, with a sparkle until it's opened
+obj.push({im:()=>PR[sv.notes[9]?1:0][3],x:10*T+3,y:102*T-46,b:102*T+.5,spark:1});
 things.push({id:9,kind:'note',x:9,y:100,w:2,h:2,fx:9,fy:102,intree:1});
 const PR=[0,1].map(o=>PC.map((_,i)=>outlined(16,15,c=>present(c,i,o))));
-[[6,99],[6,102],[7,104],[12,104],[13,102],[13,99],[5,100],[14,101],[9,98]].forEach(([x,y],i)=>{solid[y][x]=1;obj.push({im:()=>PR[sv.notes[i]?1:0][i%5],x:x*T-1,y:y*T-1,b:y*T+(i===8?0:14)});things.push({id:i,kind:'note',x,y,w:1,h:1,behind:i===8})});
+[[6,99],[6,102],[7,104],[12,104],[13,102],[13,99],[5,100],[14,101],[8,98]].forEach(([x,y],i)=>{solid[y][x]=1;obj.push({im:()=>PR[sv.notes[i]?1:0][i%5],x:x*T-1,y:y*T-1,b:y*T+(i===8?0:14)});things.push({id:i,kind:'note',x,y,w:1,h:1,behind:i===8})});
 obj.push({im:outlined(16,22,mailbox),x:10*T,y:107*T-22,b:107*T-1});solid[106][10]=1;things.push({kind:'letter',x:10,y:106,w:1,h:1});
 const snow={im:outlined(32,33,snowman),x:gx*T-1,y:94*T-19,b:95*T+1};obj.push(snow);
 const gate=()=>{solid[94][gx]=solid[94][gx+1]=sv.letter?0:1;if(sv.letter){snow.x=(gx+2)*T+8;snow.y=95*T-14;snow.b=96*T}};
@@ -233,6 +235,7 @@ function world(c,w,h,X,Y,t,pl){
   let n=0;if(sv.seen.school)fol((d,f)=>fit().him[d][f],n++,-9);if(dn()===DK.length)fol((d,f)=>DI[f%2],n,1)}
  list.sort((a,b)=>a.b-b.b);for(const o of list)if(o.axo&&!sv.axo){const x=Math.round(o.x-X)+6,y=Math.round(o.y-Y)-15-(Math.floor(performance.now()/300)%2)*2;R(c,x-1,y-1,13,13,INK);R(c,x,y,11,11,'#f08cc0');R(c,x+5,y+2,2,4,'#fff');R(c,x+5,y+7,2,2,'#fff')}
  for(const o of list){const im=typeof o.im==='function'?o.im():o.im;c.drawImage(im,Math.round(o.x-X),Math.round(o.y-Y))}
+ for(const o of list)if(o.spark&&!sv.notes[9]){const q=Math.floor(performance.now()/220)%6,x=Math.round(o.x-X),y=Math.round(o.y-Y);[[15,1],[1,4],[17,12]].forEach(([i,j],n)=>{const k=(q+n*2)%6;if(k<3){const r=k===1?3:1;R(c,x+i-r,y+j,r*2+1,1,'#fff6c8');R(c,x+i,y+j-r,1,r*2+1,'#fff6c8')}})}
  for(const o of list){if(o.lamp)c.drawImage(GL,o.x+5-26-X|0,o.y+6-26-Y|0);if(o.tree){for(let i=0;i<16;i++)if((Math.floor(t*2)+i*5)%7<3){const y=28+(i*37%56),q=((y-10)/76)*44;R(c,o.x-X+37+((i*53%100)/100-.5)*q,o.y-Y+y,2,2,'#fff6c8')}c.drawImage(GB,o.x+37-46-X|0,o.y+50-46-Y|0)}if(typeof o.glow==='string')c.drawImage(GB,o.x+41-46-X|0,o.y+66-46-Y|0)}
 }
 function weather(c,w,h,Y,t){const z=zone((Y+h/2)/T);for(let i=0;i<(z?16:46);i++){const f=flakes[i];if(z===2){const a=Math.sin(t*1.5+i*2);if(a>0)R(c,(f.x+Math.sin(t+i)*9)%w,(f.y+Math.cos(t*.7+i)*9)%h,1,1,'#ffe27a')}else if(z===1)R(c,(f.x+Math.sin(t+i)*10+t*6)%w,(f.y+t*f.s*.8)%h,3,2,['#f0a03c','#c8541f','#f7c766'][i%3]);else R(c,(f.x+Math.sin(t*.8+i)*6+400)%w,(f.y+t*f.s)%h,f.k,f.k,'#fff')}}
